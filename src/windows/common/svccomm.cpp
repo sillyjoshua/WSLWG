@@ -307,6 +307,8 @@ wsl::windows::common::SvcComm::LaunchProcess(
         WI_SetFlag(Flags, LXSS_CREATE_INSTANCE_FLAGS_SHELL_LOGIN);
     }
 
+    WI_SetFlagIf(Flags, LXSS_CREATE_INSTANCE_FLAGS_DESKTOP, WI_IsFlagSet(LaunchFlags, LXSS_LAUNCH_FLAG_DESKTOP));
+
     // This method is also used by Terminal.
     // See: https://github.com/microsoft/terminal/blob/ec434e3fba2a6ef254123e31f5257c25b04f2547/src/tools/ConsoleBench/conhost.cpp#L159-L164
     HANDLE console = NtCurrentTeb()->ProcessEnvironmentBlock->ProcessParameters->Reserved2[0];

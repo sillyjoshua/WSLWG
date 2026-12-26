@@ -23,7 +23,12 @@ set(SOURCES
     wslpath.cpp
     WSLCInit.cpp)
 
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/desktop.sh")
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/desktop.sh" DESKTOP_SCRIPT)
+configure_file(desktop.h.in desktop.h @ONLY NEWLINE_STYLE UNIX)
+
 set(HEADERS
+    "${CMAKE_CURRENT_BINARY_DIR}/desktop.h"
     ../inc/lxwil.h
     binfmt.h
     common.h
@@ -46,7 +51,7 @@ set(HEADERS
     wslinfo.h
     wslpath.h)
 
-set(LINUX_CXXFLAGS ${LINUX_CXXFLAGS} -I "${CMAKE_CURRENT_LIST_DIR}/../netlinkutil")
+set(LINUX_CXXFLAGS ${LINUX_CXXFLAGS} -I "${CMAKE_CURRENT_LIST_DIR}/../netlinkutil" -I "${CMAKE_CURRENT_BINARY_DIR}")
 set(INIT_LIBRARIES ${COMMON_LINUX_LINK_LIBRARIES} netlinkutil plan9 mountutil configfile)
 add_linux_executable(init "${SOURCES}" "${HEADERS};${COMMON_LINUX_HEADERS}" "${INIT_LIBRARIES}")
 add_dependencies(init localization)

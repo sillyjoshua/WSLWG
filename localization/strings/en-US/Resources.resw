@@ -405,7 +405,10 @@ Usage: wsl.exe [Argument] [Options...] [CommandLine]
 
 Arguments for running Linux binaries:
 
-    If no command line is provided, wsl.exe launches the default shell.
+    Interactive launches default to KDE Plasma on WSLg when available.
+
+    --shell
+        Launch the default Linux shell without starting KDE Plasma.
 
     --exec, -e &lt;CommandLine&gt;
         Execute the specified command without using the default Linux shell.

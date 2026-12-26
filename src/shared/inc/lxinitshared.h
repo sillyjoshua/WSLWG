@@ -625,7 +625,8 @@ typedef struct _LX_INIT_CREATE_SESSION
 
 typedef enum _CREATE_PROCESS_SHELL_OPTIONS
 {
-    ShellOptionsLogin = 0x1
+    ShellOptionsLogin = 0x1,
+    ShellOptionsDesktop = 0x2
 } CREATE_PROCESS_SHELL_OPTIONS,
     *PCREATE_PROCESS_SHELL_OPTIONS;
 

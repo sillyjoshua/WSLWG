@@ -108,6 +108,16 @@ struct ShellExecOptions
     }
 };
 
+void EnableInteractiveDesktop(LaunchProcessOptions& options)
+{
+    if (options.Username.empty() && !WI_IsFlagSet(options.LaunchFlags, LXSS_LAUNCH_FLAG_USE_SYSTEM_DISTRO) &&
+        wslutil::IsInteractiveConsole() && wslutil::IsConsoleHandle(GetStdHandle(STD_OUTPUT_HANDLE)) &&
+        wslutil::IsConsoleHandle(GetStdHandle(STD_ERROR_HANDLE)))
+    {
+        WI_SetFlag(options.LaunchFlags, LXSS_LAUNCH_FLAG_DESKTOP);
+    }
+}
+
 void PromptForKeyPressToExit()
 {
     if (wsl::windows::common::wslutil::IsInteractiveConsole())
@@ -517,6 +527,7 @@ int Install(_In_ std::wstring_view commandLine)
 
             LaunchProcessOptions options{};
             options.DistroGuid = id;
+            EnableInteractiveDesktop(options);
             return LaunchProcess(nullptr, 0, nullptr, options);
         }
 
@@ -589,6 +600,7 @@ int Install(_In_ std::wstring_view commandLine)
             {
                 LaunchProcessOptions options{};
                 options.DistroGuid = installResult.Id.value();
+                EnableInteractiveDesktop(options);
 
                 return LaunchProcess(nullptr, 0, nullptr, options);
             }
@@ -1561,6 +1573,7 @@ int WslMain(_In_ std::wstring_view commandLine)
     // Parse additional arguments.
     std::wstring_view argument;
     ShellExecOptions shellExecOptions{};
+    bool desktop = true;
     for (;;)
     {
         argument = wsl::windows::common::helpers::ParseArgument(commandLine);
@@ -1569,7 +1582,11 @@ int WslMain(_In_ std::wstring_view commandLine)
             break;
         }
 
-        if (argument == WSL_DEBUG_SHELL_ARG_LONG)
+        if (argument == L"--shell")
+        {
+            desktop = false;
+        }
+        else if (argument == WSL_DEBUG_SHELL_ARG_LONG)
         {
             ValidateNoMoreArguments(wsl::windows::common::helpers::ConsumeArgument(commandLine, argument));
             return RunDebugShell();
@@ -1639,6 +1656,7 @@ int WslMain(_In_ std::wstring_view commandLine)
         }
         else if (argument == WSL_STOP_PARSING_ARG)
         {
+            desktop = false;
             commandLine = wsl::windows::common::helpers::ConsumeArgument(commandLine, argument);
             break;
         }
@@ -1807,7 +1825,7 @@ int WslMain(_In_ std::wstring_view commandLine)
     }
 
     // There are three possible cases:
-    //     1. Empty command line - Launch the default user's default shell.
+    //     1. Empty command line - Request an interactive desktop or the user's shell.
     //     2. Exec mode - Call CommandLineToArgvW on the remaining command
     //        line and pass it along to the create process call.
     //     3. Non-empty command line - The command is invoked through the
@@ -1838,6 +1856,10 @@ int WslMain(_In_ std::wstring_view commandLine)
     else
     {
         THROW_HR_IF(E_INVALIDARG, !shellExecOptions.IsUseShell());
+        if (desktop && !shellExecOptions.UseShell.has_value())
+        {
+            EnableInteractiveDesktop(options);
+        }
     }
 
     shellExecOptions.DefaultLogin = shellExecOptions.IsUseShell() && commandLine.empty();

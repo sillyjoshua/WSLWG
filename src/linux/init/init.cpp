@@ -31,6 +31,7 @@ Abstract:
 #include <lxbusapi.h>
 #include "p9tracelogging.h"
 #include "common.h"
+#include "desktop.h"
 #include "config.h"
 #include "util.h"
 #include "timezone.h"
@@ -880,6 +881,21 @@ try
 
     auto environment = Common->Environment.Variables();
     environ = const_cast<char**>(environment.data());
+
+    // Keep the command empty through distro setup and drop privileges before starting KDE Plasma.
+    if ((Common->ShellOptions & ShellOptionsDesktop) != 0 && UtilIsUtilityVm() && getuid() != 0 && getenv("DISPLAY"))
+    {
+        const auto pid = UtilCreateChildProcess("desktop", []() {
+            execl("/bin/sh", "sh", "-c", DesktopScript, nullptr);
+            _exit(125);
+        });
+
+        int status = 0;
+        if (pid > 0 && TEMP_FAILURE_RETRY(waitpid(pid, &status, 0)) == pid && WIFEXITED(status) && WEXITSTATUS(status) != 125)
+        {
+            _exit(WEXITSTATUS(status));
+        }
+    }
 
     execvpe(Filename, const_cast<char**>(CommandLine.data()), environ);
     FATAL_ERROR("execvpe({}) failed: {}", Filename, strerror(errno));

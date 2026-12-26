@@ -1,4 +1,40 @@
-# Welcome to the Windows Subsystem for Linux (WSL) repository
+# WSLWG
+
+## Desktop picker
+
+Double-click **WSLWG.exe** to use the picker with an existing WSL 2 and WSLg
+installation. The executable includes the Linux launcher and works outside
+the checkout. Pick a registered distribution, choose KDE Plasma (default)
+or Xfce, then click Launch. Danger Zone opens a separate GNOME Flashback
+option for the traditional GNOME X11 desktop.
+
+![WSLWG desktop picker](picker/docs/picker.png)
+
+On Ubuntu and Debian, approve package installation in the terminal if
+needed. Other distros need the selected X11 desktop, Xephyr, xauth,
+xdpyinfo and dbus-run-session installed manually. Use a regular Linux
+user. Log out of the desktop to finish the session.
+
+Run `powershell.exe -NoProfile -File .\picker\build.ps1` from the checkout
+to rebuild the standalone x64 picker using the .NET Framework compiler.
+Run `powershell.exe -NoProfile -STA -File .\picker\check.ps1` to check
+distro discovery and render the two picker views.
+
+## WSL integration
+
+The picker leaves Microsoft's WSL installation unchanged. The modified
+WSL client requests KDE Plasma on interactive launches and after account
+setup on modern `wsl --install` launches.
+
+For automatic desktop launches, [build and install this fork](doc/docs/dev-loop.md)
+including the client, service and Linux init. The Microsoft releases linked
+below retain their usual shell behavior. In this fork, use `wsl --shell`
+for a terminal. Commands, redirected streams, explicit users, root sessions,
+WSL 1 and systems without WSLg keep shell access. Legacy Store launchers
+control their own initial launch. To run the launcher checks in WSLg, use
+`sh test/linux/desktop.sh`.
+
+## Upstream WSL documentation
 
 <p align="center">
   <img src="./Images/Square44x44Logo.targetsize-256.png" alt="WSL logo"/>

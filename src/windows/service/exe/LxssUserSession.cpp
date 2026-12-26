@@ -883,6 +883,12 @@ try
         parsed.ShellOptions = ShellOptionsLogin;
     }
 
+    if (WI_IsFlagSet(Flags, LXSS_CREATE_INSTANCE_FLAGS_DESKTOP))
+    {
+        THROW_HR_IF(E_INVALIDARG, ARGUMENT_PRESENT(Filename) || CommandLineCount != 0);
+        parsed.ShellOptions = static_cast<CREATE_PROCESS_SHELL_OPTIONS>(parsed.ShellOptions | ShellOptionsDesktop);
+    }
+
     // Initialize console data and launch the process.
     CreateLxProcessConsoleData consoleData;
     if (ConsoleHandle)

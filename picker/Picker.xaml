@@ -1,0 +1,159 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="WSLWG" Width="416" SizeToContent="Height"
+ WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+ Background="Transparent" Foreground="#F5F6FA" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Mint" Color="#88EBCE"/>
+  <SolidColorBrush x:Key="Red" Color="#FFA29C"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#272A35"/>
+   <Setter Property="Foreground" Value="#F5F6FA"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Background="{TemplateBinding Background}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+       <Grid>
+        <Border x:Name="Hover" CornerRadius="9" Background="White" Opacity="0"/>
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Opacity" Value=".08"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Opacity" Value=".16"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#F5F6FA"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border Name="Tile" Background="#272A35" CornerRadius="12" Padding="9">
+       <StackPanel>
+        <ContentPresenter/>
+        <DockPanel Margin="4,7,4,1">
+         <Grid Width="18" Height="18" DockPanel.Dock="Right">
+          <Ellipse Name="Dot" Stroke="#747987" StrokeThickness="1.5"/>
+          <Path Name="Tick" Visibility="Hidden" Data="M5 9L8 12L13 6" Stroke="#162B28" StrokeThickness="2" StrokeLineJoin="Round"/>
+         </Grid>
+         <TextBlock Text="{TemplateBinding Tag}" FontWeight="SemiBold"/>
+        </DockPanel>
+       </StackPanel>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Background" Value="#333747"/></Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Dot" Property="Fill" Value="{StaticResource Mint}"/>
+        <Setter TargetName="Dot" Property="Stroke" Value="{StaticResource Mint}"/>
+        <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="Tile" Property="Background" Value="#25403F"/>
+        <Setter Property="Foreground" Value="{StaticResource Mint}"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Border Background="#16181F" CornerRadius="16" BorderThickness="1" BorderBrush="#40434F">
+  <StackPanel>
+   <DockPanel Name="Bar" Background="Transparent" Margin="19,10,10,0" Height="32">
+    <Button Name="CloseApp" DockPanel.Dock="Right" Width="34" Background="Transparent" AutomationProperties.Name="Close">
+     <Path Stroke="#CBD0DB" StrokeThickness="1.6" Data="M0 0L10 10M10 0L0 10"/>
+    </Button>
+    <Button Name="Minimize" DockPanel.Dock="Right" Width="34" Background="Transparent" AutomationProperties.Name="Minimize">
+     <Path Stroke="#CBD0DB" StrokeThickness="1.6" Data="M0 0H12"/>
+    </Button>
+    <Border Background="#23413D" Width="26" Height="22" CornerRadius="6" BorderThickness="1.5" BorderBrush="{StaticResource Mint}">
+     <Path Stroke="{StaticResource Mint}" StrokeThickness="1.8" Data="M5 5L9 9L5 13M12 13H18"/>
+    </Border>
+    <TextBlock Text="WSLWG" FontWeight="Bold" VerticalAlignment="Center" Margin="9,0"/>
+   </DockPanel>
+   <StackPanel Margin="24,19,24,16">
+    <TextBlock Text="Distribution" FontWeight="SemiBold"/>
+    <DockPanel Margin="0,8,0,19" Height="42">
+     <Button Name="Refresh" ToolTip="Refresh distributions" DockPanel.Dock="Right" Width="42" Margin="8,0,0,0">
+      <Path Data="M17 8A8 8 0 1 0 15 14M17 2V8H11" Stroke="#C9D0DD" StrokeThickness="1.8" StrokeLineJoin="Round"/>
+     </Button>
+     <ComboBox Name="Distros" Foreground="White" AutomationProperties.Name="Distribution" MaxDropDownHeight="180">
+      <ComboBox.Resources>
+       <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="12,8"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+         <Border Name="Row" Background="Transparent" Padding="12,8" CornerRadius="8"><ContentPresenter/></Border>
+         <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#414758"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+       </Style>
+      </ComboBox.Resources>
+      <ComboBox.Template><ControlTemplate TargetType="ComboBox">
+       <Grid>
+        <ToggleButton Cursor="Hand" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+         <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+          <Border Background="#272A35" CornerRadius="11"/>
+         </ControlTemplate></ToggleButton.Template>
+        </ToggleButton>
+        <DockPanel Margin="14,0" VerticalAlignment="Center" IsHitTestVisible="False">
+         <Path Data="M1 4C1 0 17 0 17 4V15C17 19 1 19 1 15Z M1 4C1 8 17 8 17 4M1 9C1 13 17 13 17 9" Fill="#345751" Stroke="{StaticResource Mint}" StrokeThickness="1.5"/>
+         <Path DockPanel.Dock="Right" Data="M0 0L5 5L10 0" Stroke="#CBD0DB" StrokeThickness="1.8" VerticalAlignment="Center"/>
+         <TextBlock Margin="12,0" Text="{TemplateBinding Text}" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" PopupAnimation="Fade">
+         <Border Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="180" CornerRadius="11" Margin="0,4" Background="#303543" Padding="4">
+          <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+         </Border>
+        </Popup>
+       </Grid>
+      </ControlTemplate></ComboBox.Template>
+     </ComboBox>
+    </DockPanel>
+    <TextBlock Text="Desktop environment" FontWeight="SemiBold" Margin="0,0,0,8"/>
+    <Grid>
+     <RadioButton Name="Kde" Tag="KDE Plasma" AutomationProperties.Name="KDE Plasma" IsChecked="True" HorizontalAlignment="Left">
+      <Canvas Width="159" Height="78" Background="#878CEC">
+       <Canvas.Clip><RectangleGeometry Rect="0,0,159,78" RadiusX="7" RadiusY="7"/></Canvas.Clip>
+       <Ellipse Canvas.Left="104" Canvas.Top="10" Width="24" Height="24" Fill="#FFE5BE"/>
+       <Path Fill="#6264C5" Data="M0 30L32 12L71 41L89 29L115 46L160 23V78H0Z"/>
+       <Path Fill="#494A9A" Data="M0 66L61 19L103 53L160 33V78H0Z"/>
+       <Path Fill="#BEBDFF" Data="M34 40L61 19L78 33L63 28L59 35L51 33Z"/>
+       <Path Fill="#2A3166" Data="M0 42L32 50L68 63L96 49L110 53L160 37V78H0Z"/>
+       <Border Canvas.Left="6" Canvas.Top="65" Width="147" Height="9" CornerRadius="3" Background="#191D38"/>
+       <Path Stroke="#ACBBFF" StrokeThickness="4" Data="M10 69H15M26 69H31M137 69H149"/>
+       <Path Stroke="#FFCD9B" StrokeThickness="4" Data="M18 69H23M34 69H39"/>
+      </Canvas>
+     </RadioButton>
+     <RadioButton Name="Xfce" Tag="Xfce" AutomationProperties.Name="Xfce" HorizontalAlignment="Right">
+      <Canvas Width="159" Height="78" Background="#90D4CA">
+       <Canvas.Clip><RectangleGeometry Rect="0,0,159,78" RadiusX="7" RadiusY="7"/></Canvas.Clip>
+       <Ellipse Canvas.Left="29" Canvas.Top="17" Width="28" Height="28" Fill="#FFF1C5"/>
+       <Path Fill="#5AA89E" Data="M0 35Q24 23 70 41Q116 59 160 25V78H0Z"/>
+       <Path Fill="#317D79" Data="M0 53Q20 61 66 39Q112 17 160 42V78H0Z"/>
+       <Path Fill="#1D5156" Data="M0 41Q34 35 83 54Q132 73 160 45V78H0Z"/>
+       <Path Fill="#16383F" Data="M0 66Q74 46 160 61V78H0Z M0 0H160V7H0Z"/>
+       <Border Canvas.Left="54" Canvas.Top="62" Width="52" Height="12" CornerRadius="4" Background="#152936"/>
+       <Path Stroke="#97DCCF" StrokeThickness="5" Data="M59 68H64M77 68H82M95 68H100"/>
+       <Path Stroke="#FFC587" StrokeThickness="5" Data="M68 68H73M86 68H91"/>
+      </Canvas>
+     </RadioButton>
+    </Grid>
+    <Button Name="Launch" Height="44" Margin="0,19,0,8" Background="{StaticResource Mint}" Foreground="#132822" FontSize="16">
+     <StackPanel Orientation="Horizontal"><TextBlock Name="Action" Text="Launch KDE Plasma"/><Path Margin="12,0,0,0" VerticalAlignment="Center" Stroke="#132822" StrokeThickness="2" Data="M0 6H15M9 0L15 6L9 12"/></StackPanel>
+    </Button>
+    <Button Name="Danger" Foreground="{StaticResource Red}" Background="Transparent" Height="36">
+     <StackPanel Orientation="Horizontal">
+      <Path Stroke="{StaticResource Red}" StrokeThickness="1.4" Fill="#4D3237" Data="M8 1L16 15H0ZM8 6V10M8 12V13" VerticalAlignment="Center" StrokeLineJoin="Round"/>
+      <TextBlock Margin="8,0" Text="Danger Zone"/>
+      <Path Name="Chevron" Data="M0 0L5 5L10 0" Stroke="{StaticResource Red}" StrokeThickness="1.6" VerticalAlignment="Center"/>
+     </StackPanel>
+    </Button>
+    <Button Name="Gnome" Background="#39282F" Foreground="{StaticResource Red}" Visibility="Collapsed" Height="40" Content="Launch GNOME Flashback"/>
+    <TextBlock Name="Status" TextWrapping="Wrap" Foreground="#C2C7D5" TextAlignment="Center" Visibility="Collapsed" Margin="0,10,0,0"/>
+   </StackPanel>
+  </StackPanel>
+ </Border>
+</Window>

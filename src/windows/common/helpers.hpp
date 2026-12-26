@@ -34,6 +34,7 @@ Abstract:
 #define LXSS_LAUNCH_FLAG_TRANSLATE_ENVIRONMENT 0x2
 #define LXSS_LAUNCH_FLAG_USE_SYSTEM_DISTRO 0x4
 #define LXSS_LAUNCH_FLAG_SHELL_LOGIN 0x8
+#define LXSS_LAUNCH_FLAG_DESKTOP 0x10
 
 #define LXSS_IS_WHITESPACE(_Char) (((_Char) == L' ') || ((_Char) == L'\t'))
 
